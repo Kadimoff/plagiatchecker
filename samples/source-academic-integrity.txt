@@ -1,0 +1,3 @@
+Academic integrity is built on honest authorship, careful citation, and respect for intellectual work. Plagiarism can include copying text without attribution, paraphrasing too closely, or reusing another person's structure and argument without acknowledgement. Detection systems are useful when they support responsible teaching and clear feedback.
+
+An effective plagiarism workflow stores a trusted reference corpus, extracts readable text from documents, compares suspicious writing with source material, and reports matched passages. The report should include the document name, analysis time, similarity score, matched sources, and the method used for comparison.

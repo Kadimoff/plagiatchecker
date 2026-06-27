@@ -1,0 +1,3 @@
+Academic integrity depends on honest authorship, careful citation, and respect for intellectual work. Plagiarism may involve copying text without attribution or paraphrasing too closely from another person's structure and argument. A useful plagiarism workflow stores a trusted reference corpus, extracts readable text from submitted documents, compares suspicious writing with source material, and reports matched passages.
+
+Universities that use artificial intelligence systems should document how data is collected and reviewed. A similarity score should be treated as evidence for review, not as a final judgment.

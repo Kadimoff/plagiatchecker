@@ -1,0 +1,40 @@
+services:
+  - type: web
+    name: plagiarism-fastapi
+    env: docker
+    plan: starter
+    dockerContext: .
+    dockerfilePath: ./backend/Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_STORAGE_BUCKET
+        value: plagiarism
+      - key: SUPABASE_JWT_SECRET
+        sync: false
+      - key: AUTH_REQUIRED
+        value: "true"
+      - key: ADMIN_EMAILS
+        sync: false
+      - key: ADMIN_API_KEY
+        sync: false
+      - key: MAX_UPLOAD_BYTES
+        value: "12582912"
+      - key: MAX_EXTRACTED_CHARS
+        value: "250000"
+      - key: MAX_PDF_PAGES
+        value: "120"
+      - key: REPORT_SIGNED_URL_EXPIRES
+        value: "604800"
+      - key: ENABLE_SBERT
+        value: "false"

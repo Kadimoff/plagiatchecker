@@ -1,0 +1,14 @@
+node_modules/
+.next/
+.env*
+.env.local
+.venv/
+__pycache__/
+*.pyc
+python_service/storage/*.db
+uploads/source/*
+uploads/suspicious/*
+reports/*
+!uploads/source/.gitkeep
+!uploads/suspicious/.gitkeep
+!reports/.gitkeep

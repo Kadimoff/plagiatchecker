@@ -1,0 +1,30 @@
+ ⨯ Error: Cannot find module './vendor-chunks/lucide-react.js'
+Require stack:
+- C:\Users\User1\Documents\Codex\2026-06-26\you-are-an-expert-full-stack\.next\server\webpack-runtime.js
+- C:\Users\User1\Documents\Codex\2026-06-26\you-are-an-expert-full-stack\.next\server\pages\_document.js
+- C:\Users\User1\Documents\Codex\2026-06-26\you-are-an-expert-full-stack\node_modules\next\dist\server\require.js
+- C:\Users\User1\Documents\Codex\2026-06-26\you-are-an-expert-full-stack\node_modules\next\dist\server\next-server.js
+- C:\Users\User1\Documents\Codex\2026-06-26\you-are-an-expert-full-stack\node_modules\next\dist\server\next.js
+- C:\Users\User1\Documents\Codex\2026-06-26\you-are-an-expert-full-stack\node_modules\next\dist\server\lib\start-server.js
+- C:\Users\User1\Documents\Codex\2026-06-26\you-are-an-expert-full-stack\node_modules\next\dist\cli\next-start.js
+    at Function.<anonymous> (node:internal/modules/cjs/loader:1430:15)
+    at C:\Users\User1\Documents\Codex\2026-06-26\you-are-an-expert-full-stack\node_modules\next\dist\server\require-hook.js:55:36
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+    at Function._load (node:internal/modules/cjs/loader:1216:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.<anonymous> (node:internal/modules/cjs/loader:1527:12)
+    at mod.require (C:\Users\User1\Documents\Codex\2026-06-26\you-are-an-expert-full-stack\node_modules\next\dist\server\require-hook.js:65:28)
+    at require (node:internal/modules/helpers:147:16)
+    at __webpack_require__.f.require (C:\Users\User1\Documents\Codex\2026-06-26\you-are-an-expert-full-stack\.next\server\webpack-runtime.js:203:28) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'C:\\Users\\User1\\Documents\\Codex\\2026-06-26\\you-are-an-expert-full-stack\\.next\\server\\webpack-runtime.js',
+    'C:\\Users\\User1\\Documents\\Codex\\2026-06-26\\you-are-an-expert-full-stack\\.next\\server\\pages\\_document.js',
+    'C:\\Users\\User1\\Documents\\Codex\\2026-06-26\\you-are-an-expert-full-stack\\node_modules\\next\\dist\\server\\require.js',
+    'C:\\Users\\User1\\Documents\\Codex\\2026-06-26\\you-are-an-expert-full-stack\\node_modules\\next\\dist\\server\\next-server.js',
+    'C:\\Users\\User1\\Documents\\Codex\\2026-06-26\\you-are-an-expert-full-stack\\node_modules\\next\\dist\\server\\next.js',
+    'C:\\Users\\User1\\Documents\\Codex\\2026-06-26\\you-are-an-expert-full-stack\\node_modules\\next\\dist\\server\\lib\\start-server.js',
+    'C:\\Users\\User1\\Documents\\Codex\\2026-06-26\\you-are-an-expert-full-stack\\node_modules\\next\\dist\\cli\\next-start.js'
+  ]
+}

@@ -1,0 +1,3 @@
+Universities that adopt artificial intelligence systems should document how data is collected, processed, and reviewed. Academic integrity committees often require transparent policies for automated decision support, especially when student writing or research outputs are evaluated. Responsible use of AI requires fairness, explainability, privacy protection, and human oversight.
+
+When institutions compare student submissions with reference material, they should communicate the method, limitations, and appeal process. A similarity score is evidence for review, not a final judgment. Faculty members should examine matched passages and context before making academic decisions.
