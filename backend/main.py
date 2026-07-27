@@ -423,7 +423,9 @@ def serve_report_file(
 ) -> FileResponse:
     full = report_file_path(settings, str(check_id))
     if not full.exists():
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Report not found.")
+        result = result_response(settings, check_id, user)
+        pdf = build_report_pdf(result)
+        save_report_file(settings, str(check_id), pdf)
     return FileResponse(
         full,
         media_type="application/pdf",

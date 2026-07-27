@@ -1,6 +1,6 @@
 databases:
   - name: plagiarism-postgres
-    plan: basic-256mb
+    plan: free
     region: frankfurt
     databaseName: plagiarism
     user: plagiarism
@@ -11,16 +11,12 @@ services:
   - type: web
     name: plagiarism-fastapi
     runtime: docker
-    plan: starter
+    plan: free
     region: frankfurt
     dockerContext: .
     dockerfilePath: ./backend/Dockerfile
     healthCheckPath: /health
     autoDeployTrigger: commit
-    disk:
-      name: plagiarism-storage
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
       - key: ENVIRONMENT
         value: production
@@ -31,7 +27,7 @@ services:
           name: plagiarism-postgres
           property: connectionString
       - key: STORAGE_DIR
-        value: /var/data
+        value: /tmp/plagiarism-storage
       - key: AUTH_REQUIRED
         value: "false"
       - key: ADMIN_API_KEY

@@ -41,7 +41,7 @@ generated PDFs are stored in `reports/{check_id}`.
 
 The repository includes:
 
-- `render.yaml` for FastAPI, managed PostgreSQL, and a persistent 1 GB disk
+- `render.yaml` for a free FastAPI service and free managed PostgreSQL
 - `vercel.json` for the Next.js frontend
 - `.github/workflows/ci.yml` for frontend build and backend API smoke tests
 
@@ -60,9 +60,15 @@ The repository includes:
 7. Enter the same admin key on the app's **Corpus** page when adding or deleting
    source documents. The browser keeps it only for the current tab.
 
-Render's persistent disk and managed PostgreSQL are paid resources. This avoids
-losing uploaded documents and reports after a service restart. The service uses
-one instance because an attached disk cannot be shared across replicas.
+The included Render setup uses only Free instances. Free web services have an
+ephemeral filesystem, so uploaded originals can disappear after a restart;
+their extracted text remains in PostgreSQL and checks continue to work. Missing
+PDF files are regenerated from database results when requested.
+
+Free Render PostgreSQL is limited to 1 GB and expires 30 days after creation.
+Free web services can also spin down while idle, so the first request after a
+pause can take longer. This setup is suitable for a demo or hobby deployment,
+not durable production data.
 
 `NEXT_PUBLIC_API_BASE_URL` is embedded at frontend build time. Redeploy Vercel
 after changing it.
