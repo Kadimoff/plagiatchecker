@@ -3,11 +3,13 @@ from __future__ import annotations
 import os
 import sys
 import time
+from pathlib import Path
 from typing import Annotated, Literal
 from uuid import UUID
 
-from fastapi import Depends, FastAPI, File, Form, HTTPException, UploadFile, status
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Request, UploadFile, status
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -21,7 +23,7 @@ from .config import Settings, get_settings
 from .extraction import extract_text_from_bytes, sanitize_text, validate_file
 from .reporting import build_report_pdf
 from .security import CurrentUser, get_current_user, require_admin
-from .storage import delete_storage_object, upload_document_file, upload_report_file
+from .storage import delete_storage_object, report_file_path, save_report_file, upload_document_file
 
 DetectionMode = Literal["classical", "semantic", "hybrid"]
 
@@ -116,8 +118,9 @@ def method_label(mode: str, semantic_available: bool) -> str:
 
 
 @app.get("/health")
-def health() -> dict:
-    return {"ok": True, "service": "plagiarism-api"}
+def health(settings: Annotated[Settings, Depends(get_settings)]) -> dict:
+    db.one(settings, "select 1 as ready")
+    return {"ok": True, "service": "plagiarism-api", "database": "ready"}
 
 
 @app.post("/documents/suspicious")
@@ -387,12 +390,14 @@ def evaluation(
 @app.post("/reports/generate")
 def generate_report(
     payload: ReportRequest,
+    request: Request,
     settings: Annotated[Settings, Depends(get_settings)],
     user: Annotated[CurrentUser, Depends(get_current_user)],
 ) -> dict:
     result = result_response(settings, payload.check_id, user)
     pdf = build_report_pdf(result)
-    storage_path, url = upload_report_file(settings, str(payload.check_id), pdf)
+    storage_path = save_report_file(settings, str(payload.check_id), pdf)
+    url = f"{request.base_url}reports/file/{payload.check_id}"
     row = db.execute(
         settings,
         """
@@ -408,3 +413,19 @@ def generate_report(
         "filename": f"plagiarism-report-{payload.check_id}.pdf",
         "url": url,
     }
+
+
+@app.get("/reports/file/{check_id}")
+def serve_report_file(
+    check_id: UUID,
+    settings: Annotated[Settings, Depends(get_settings)],
+    user: Annotated[CurrentUser, Depends(get_current_user)],
+) -> FileResponse:
+    full = report_file_path(settings, str(check_id))
+    if not full.exists():
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Report not found.")
+    return FileResponse(
+        full,
+        media_type="application/pdf",
+        filename=f"plagiarism-report-{check_id}.pdf",
+    )

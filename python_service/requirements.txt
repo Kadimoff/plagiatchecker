@@ -4,6 +4,6 @@ pypdf>=4.2.0
 python-docx>=1.1.2
 reportlab>=4.2.0
 
-# Optional semantic mode acceleration:
-# sentence-transformers>=3.0.1
-# faiss-cpu>=1.8.0
+# Semantic mode (vector search via SBERT + FAISS). Enable with ENABLE_SBERT=true:
+sentence-transformers>=3.0.1
+faiss-cpu>=1.8.0

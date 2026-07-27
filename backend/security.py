@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+import hmac
 from typing import Annotated
 
 import jwt
@@ -18,8 +19,14 @@ class CurrentUser:
     claims: dict
 
 
-def _dev_user(settings: Settings) -> CurrentUser:
-    return CurrentUser(user_id="local-dev-user", email="local@example.com", is_admin=True, claims={})
+def _local_user(settings: Settings) -> CurrentUser:
+    is_development = settings.environment.strip().lower() in {"development", "dev", "local", "test"}
+    return CurrentUser(
+        user_id="local-dev-user" if is_development else "public-user",
+        email="local@example.com" if is_development else None,
+        is_admin=is_development,
+        claims={},
+    )
 
 
 def get_current_user(
@@ -27,23 +34,23 @@ def get_current_user(
     settings: Annotated[Settings, Depends(get_settings)],
 ) -> CurrentUser:
     if not settings.auth_required:
-        return _dev_user(settings)
+        return _local_user(settings)
 
     if not credentials:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Authentication token is required.",
         )
-    if not settings.supabase_jwt_secret:
+    if not settings.jwt_secret:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail="SUPABASE_JWT_SECRET is not configured.",
+            detail="JWT_SECRET is not configured.",
         )
 
     try:
         claims = jwt.decode(
             credentials.credentials,
-            settings.supabase_jwt_secret,
+            settings.jwt_secret,
             algorithms=["HS256"],
             options={"verify_aud": False},
         )
@@ -69,6 +76,11 @@ def require_admin(
 ) -> CurrentUser:
     if user.is_admin:
         return user
-    if settings.admin_api_key and x_admin_key and x_admin_key == settings.admin_api_key:
+    if not settings.admin_api_key:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Admin API key is not configured.",
+        )
+    if x_admin_key and hmac.compare_digest(x_admin_key, settings.admin_api_key):
         return CurrentUser(user_id=user.user_id, email=user.email, is_admin=True, claims=user.claims)
     raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Admin access is required.")

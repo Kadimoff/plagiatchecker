@@ -6,12 +6,15 @@ export function TextHighlighter({ passage }: { passage: MatchPassage }) {
   const parts = pattern ? passage.suspicious.split(pattern) : [passage.suspicious];
 
   return (
-    <div className="rounded border border-ink/10 bg-paper p-4">
-      <p className="text-sm leading-7 text-ink">
+    <div className="rounded-lg border border-border bg-bg2 p-4">
+      <p className="text-sm leading-7 text-fg2">
         {parts.map((part, index) => {
           const highlighted = words.some((word) => word.toLowerCase() === part.toLowerCase());
           return highlighted ? (
-            <mark key={`${part}-${index}`} className="rounded bg-saffron/35 px-1 text-ink">
+            <mark
+              key={`${part}-${index}`}
+              className="rounded bg-red/20 px-1 text-red underline decoration-red/50"
+            >
               {part}
             </mark>
           ) : (
@@ -19,7 +22,9 @@ export function TextHighlighter({ passage }: { passage: MatchPassage }) {
           );
         })}
       </p>
-      <p className="mt-3 border-l-4 border-moss/40 pl-3 text-sm text-steel">{passage.source}</p>
+      <p className="mt-3 border-l-4 border-accent/50 pl-3 text-sm text-muted">
+        {passage.source}
+      </p>
     </div>
   );
 }

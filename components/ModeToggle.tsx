@@ -22,14 +22,14 @@ export function ModeToggle({
           key={mode.value}
           type="button"
           onClick={() => onChange(mode.value)}
-          className={`focus-ring rounded border px-4 py-3 text-left transition ${
+          className={`focus-ring rounded-lg border px-4 py-3 text-left transition ${
             value === mode.value
-              ? "border-moss bg-moss text-white"
-              : "border-ink/10 bg-white text-ink hover:border-moss/50"
+              ? "border-accent bg-accent text-bg shadow-glow"
+              : "border-border bg-bg2 text-fg2 hover:border-accent/50 hover:text-fg"
           }`}
         >
-          <span className="block text-sm font-semibold">{mode.label} Plagiarism Check</span>
-          <span className={`mt-1 block text-xs ${value === mode.value ? "text-white/80" : "text-steel"}`}>
+          <span className="block font-display text-sm font-semibold">{mode.label} Plagiarism Check</span>
+          <span className={`mt-1 block text-xs ${value === mode.value ? "text-bg/70" : "text-muted"}`}>
             {mode.detail}
           </span>
         </button>

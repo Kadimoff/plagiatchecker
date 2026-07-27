@@ -1,7 +1,7 @@
 from functools import lru_cache
 from typing import List
 
-from pydantic import AnyHttpUrl, Field
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -13,12 +13,10 @@ class Settings(BaseSettings):
     frontend_origin: str = Field(default="http://localhost:3000", validation_alias="FRONTEND_ORIGIN")
 
     database_url: str = Field(validation_alias="DATABASE_URL")
-    supabase_url: AnyHttpUrl = Field(validation_alias="SUPABASE_URL")
-    supabase_service_role_key: str = Field(validation_alias="SUPABASE_SERVICE_ROLE_KEY")
-    supabase_storage_bucket: str = Field(default="plagiarism", validation_alias="SUPABASE_STORAGE_BUCKET")
-    supabase_jwt_secret: str | None = Field(default=None, validation_alias="SUPABASE_JWT_SECRET")
+    storage_dir: str = Field(default=".", validation_alias="STORAGE_DIR")
+    jwt_secret: str | None = Field(default=None, validation_alias="JWT_SECRET")
 
-    auth_required: bool = Field(default=True, validation_alias="AUTH_REQUIRED")
+    auth_required: bool = Field(default=False, validation_alias="AUTH_REQUIRED")
     admin_emails: str = Field(default="", validation_alias="ADMIN_EMAILS")
     admin_api_key: str | None = Field(default=None, validation_alias="ADMIN_API_KEY")
 

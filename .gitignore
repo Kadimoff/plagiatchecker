@@ -1,10 +1,14 @@
 node_modules/
 .next/
 .env*
+!.env.example
+!backend/.env.example
 .env.local
 .venv/
 __pycache__/
 *.pyc
+tsconfig.tsbuildinfo
+work/
 python_service/storage/*.db
 uploads/source/*
 uploads/suspicious/*

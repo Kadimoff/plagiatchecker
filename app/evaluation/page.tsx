@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Clock, FileStack, Target } from "lucide-react";
 
-import { AuthSettings } from "@/components/AuthSettings";
 import { StatCard } from "@/components/StatCard";
 import { apiUrl, authHeaders } from "@/lib/api-client";
 import type { EvaluationResult } from "@/lib/types";
@@ -24,11 +23,9 @@ export default function EvaluationPage() {
   return (
     <div className="space-y-6">
       <section>
-        <h1 className="text-3xl font-semibold text-ink">Experimental Evaluation</h1>
-        <p className="mt-2 text-steel">Research-oriented metrics for retrieval quality and runtime.</p>
+        <h1 className="font-display text-3xl font-bold text-fg">Experimental Evaluation</h1>
+        <p className="mt-2 text-muted">Research-oriented metrics for retrieval quality and runtime.</p>
       </section>
-
-      <AuthSettings />
 
       <div className="grid gap-4 md:grid-cols-3">
         <StatCard
@@ -51,20 +48,30 @@ export default function EvaluationPage() {
         />
       </div>
 
-      <section className="surface rounded p-5">
-        <h2 className="text-xl font-semibold text-ink">Classical feature comparison</h2>
+      <section className="surface p-5">
+        <h2 className="font-display text-xl font-semibold text-fg">Classical feature comparison</h2>
         <div className="mt-5 h-80">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={chartData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#d9ded7" />
-              <XAxis dataKey="method" tick={{ fill: "#607482", fontSize: 12 }} />
-              <YAxis tick={{ fill: "#607482", fontSize: 12 }} />
-              <Tooltip />
-              <Bar dataKey="score" fill="#41695b" radius={[4, 4, 0, 0]} />
+              <CartesianGrid strokeDasharray="3 3" stroke="rgb(var(--border))" />
+              <XAxis dataKey="method" tick={{ fill: "rgb(var(--muted))", fontSize: 12 }} />
+              <YAxis tick={{ fill: "rgb(var(--muted))", fontSize: 12 }} />
+              <Tooltip
+                cursor={{ fill: "rgb(var(--accent) / 0.08)" }}
+                contentStyle={{
+                  background: "rgb(var(--card))",
+                  border: "1px solid rgb(var(--border))",
+                  borderRadius: 8,
+                  color: "rgb(var(--fg))"
+                }}
+                labelStyle={{ color: "rgb(var(--muted))" }}
+                itemStyle={{ color: "rgb(var(--fg))" }}
+              />
+              <Bar dataKey="score" fill="rgb(var(--accent))" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
-        <p className="mt-3 text-sm text-steel">
+        <p className="mt-3 text-sm text-muted">
           Semantic acceleration is {result?.semantic_available ? "available" : "optional; install sentence-transformers and faiss-cpu to enable SBERT/FAISS"}.
         </p>
       </section>

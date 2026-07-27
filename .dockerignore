@@ -1,9 +1,13 @@
+.git
+.github
 node_modules
 .next
 .venv
 backend/.env
 .env
 .env.local
+tsconfig.tsbuildinfo
+work
 python_service/storage/*.db
 uploads/source/*
 uploads/suspicious/*

@@ -1,31 +1,39 @@
+databases:
+  - name: plagiarism-postgres
+    plan: basic-256mb
+    region: frankfurt
+    databaseName: plagiarism
+    user: plagiarism
+    postgresMajorVersion: "16"
+    ipAllowList: []
+
 services:
   - type: web
     name: plagiarism-fastapi
-    env: docker
+    runtime: docker
     plan: starter
+    region: frankfurt
     dockerContext: .
     dockerfilePath: ./backend/Dockerfile
     healthCheckPath: /health
-    autoDeploy: true
+    autoDeployTrigger: commit
+    disk:
+      name: plagiarism-storage
+      mountPath: /var/data
+      sizeGB: 1
     envVars:
       - key: ENVIRONMENT
         value: production
       - key: FRONTEND_ORIGIN
         sync: false
       - key: DATABASE_URL
-        sync: false
-      - key: SUPABASE_URL
-        sync: false
-      - key: SUPABASE_SERVICE_ROLE_KEY
-        sync: false
-      - key: SUPABASE_STORAGE_BUCKET
-        value: plagiarism
-      - key: SUPABASE_JWT_SECRET
-        sync: false
+        fromDatabase:
+          name: plagiarism-postgres
+          property: connectionString
+      - key: STORAGE_DIR
+        value: /var/data
       - key: AUTH_REQUIRED
-        value: "true"
-      - key: ADMIN_EMAILS
-        sync: false
+        value: "false"
       - key: ADMIN_API_KEY
         sync: false
       - key: MAX_UPLOAD_BYTES
